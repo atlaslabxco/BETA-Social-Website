@@ -1,0 +1,363 @@
+/* =====================================================================
+   BETA Social design guide 1.0 · tokens.css   (Pixel, 8 Dec 2026)
+   Products: Team Portal, BETA One, betasocial.my.   Copy this file into the project as-is. Do not edit it there.
+   Change a value only through the guide (Pixel publishes a new version; Eric approves it first).
+
+   Where the values come from:
+   - Colour, type, spacing, radius, shadow, button/input: the live Team Portal and BETA One tokens.css (identical in both on 8 Dec 2026).
+   - Card, table, alert, toast, sheet, chip, avatar: the approved BETA Social system v1 (16 Nov 2026), corrected to what the live code does.
+   - NEW in 1.0: dark colours, type per screen width, website (marketing) type, paper tones, presence dot, radius-xs, breakpoint rules.
+   Fonts (put in <head> or use next/font with the same families and weights; self-host where you can). If next/font sets --font-outfit / --font-inter they are used; if not, the plain family names are:
+     Outfit 500, 600, 700 (display)   Inter 400, 500, 600 (body)
+   Dark: put data-theme="dark" on <html> (it also works on a wrapper element).
+   Rules the automatic check enforces are in GUIDE.md section 9.
+   ===================================================================== */
+
+:root {
+  /* Full screen height. A laptop with a mouse draws the Team Portal at 85% (see the end of this file); these undo the zoom. */
+  --ui-zoom: 1; --vh100: 100vh; --dvh100: 100dvh;
+
+  /* ---------- Brand (from betasocial.my) ---------- */
+  --brand-navy: #243148;          /* THE brand colour: sidebar, top bar, sign-in, primary buttons, website background */
+  --brand-navy-deep: #1B2436;     /* gradient depth, pressed primary */
+  --brand-navy-800: #1E2A40;
+  --brand-navy-600: #33456A;      /* glow, hover on navy surfaces */
+  --brand-ink: #1E2538;           /* body text on light surfaces */
+  --brand-amber: #FFC043;         /* the accent: active nav, pending, focus ring on navy. Never as text on white */
+  --brand-amber-deep: #F5A302;
+  --brand-coral: #FF7059;         /* gradient partner of amber; refusal edge on navy. Nowhere else */
+  --brand-sky: #7CC6EC;           /* info */
+
+  /* ---------- Neutrals (tinted toward navy, never pure grey or pure black) ---------- */
+  --n-0: #FFFFFF;
+  --n-25: #F9FAFC;
+  --n-50: #F4F5F8;                /* app background */
+  --n-100: #EEF0F4;               /* subtle fills, table header, cancelled badge */
+  --n-200: #E3E6EE;               /* borders, dividers */
+  --n-300: #CDD2DE;               /* input border */
+  --n-400: #B3BAC8;               /* disabled border, decorative only */
+  --n-500: #8A93A6;               /* icons, placeholder (3.1:1, never for real text) */
+  --n-600: #5D6578;               /* muted text (5.8:1 on white) */
+  --n-700: #4A5266;
+  --n-800: #2E3547;
+  --n-900: #1E2538;               /* = brand ink */
+
+  /* On navy */
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #C4CCDD;       /* 8.1:1 on navy */
+  --on-navy-line: rgba(255, 255, 255, 0.12);
+  --on-navy-glass: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+
+  /* Paper: the warm tones of the client page (BETA One slides, captions, card art). Only there. */
+  --paper: #F4EFEA;               /* client page background */
+  --paper-soft: #FBF7F3;          /* slide gradient start */
+  --paper-art: #EEE7E0;           /* empty thumbnail / card art background */
+
+  /* Presence */
+  --presence: #22B573;            /* online dot, "seen" tick. Always with a word or an aria-label */
+
+  /* ---------- Semantic surfaces & text (light) ---------- */
+  --bg-app: var(--n-50);
+  --bg-surface: var(--n-0);
+  --bg-subtle: var(--n-25);
+  --bg-sunken: var(--n-100);
+  --bg-selected: #F7F9FD;         /* selected / editing table row */
+  --border: var(--n-200);
+  --border-strong: var(--n-300);
+  --text: var(--n-900);
+  --text-muted: var(--n-600);
+  --text-placeholder: var(--n-500);
+  --text-on-primary: #FFFFFF;
+  --scrim: rgba(30, 37, 56, .48);
+
+  /* ---------- Status families (bg + text + border; always add the word) ---------- */
+  /* Approved / success */
+  --success: #1A7A4C;  --success-bg: #E4F5EC;  --success-text: #13603C;  --success-border: #B9E3CB;
+  /* Pending / warning (amber) */
+  --warning: #F5A302;  --warning-bg: #FFF3D1;  --warning-text: #7A4D00;  --warning-border: #FFD98A;
+  /* Rejected / errors */
+  --danger: #C23A24;   --danger-bg: #FDE8E4;   --danger-text: #A8301C;   --danger-border: #F6C2B8;
+  --danger-hover: #A8301C;
+  /* Info (sky) */
+  --info: #2C7BA6;     --info-bg: #E3F3FB;     --info-text: #1D5F82;     --info-border: #BCE2F5;
+  /* Cancelled / neutral */
+  --neutral-bg: var(--n-100); --neutral-text: var(--n-700); --neutral-border: var(--n-200);
+
+  /* Balance bar segments */
+  --bar-used: var(--brand-navy);
+  --bar-pending: var(--brand-amber);
+  --bar-track: var(--n-100);
+
+  /* Category colours (leave types): one family per type, the same everywhere. Chips always carry the type word. */
+  --type-annual-bg: #E4F5EC;  --type-annual-text: #13603C;  --type-annual-border: #B9E3CB;  --type-annual-dot: #1A7A4C;
+  --type-sick-bg: #F0EBFA;    --type-sick-text: #563A8F;    --type-sick-border: #D6CBF0;    --type-sick-dot: #7650C0;
+  --type-hosp-bg: #FCE9F2;    --type-hosp-text: #8E2257;    --type-hosp-border: #F2C4DA;    --type-hosp-dot: #C2407F;
+  --type-mat-bg: #E7EEFA;     --type-mat-text: #24477F;     --type-mat-border: #C5D5F0;     --type-mat-dot: #2F5FB3;
+  --type-pat-bg: #F5ECE2;     --type-pat-text: #6E4119;     --type-pat-border: #E5CFB8;     --type-pat-dot: #A0652D;
+  --type-unpaid-bg: var(--n-100); --type-unpaid-text: var(--n-700); --type-unpaid-border: var(--n-300); --type-unpaid-dot: var(--n-600);
+
+  /* ---------- Type: families, weights, tracking ---------- */
+  --font-display: var(--font-outfit, "Outfit"), "Inter", system-ui, sans-serif;   /* headings, big numbers. 500/600/700 */
+  --font-body: var(--font-inter, "Inter"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* everything else. 400/500/600 */
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --tracking-label: 0.08em;   /* uppercase eyebrow labels, 12px only */
+  --tracking-tight: -0.01em;  /* Outfit headings */
+
+  /* The size ladder. Nothing under 12px. These are the only font sizes allowed. */
+  --text-xs: 0.75rem;   --lh-xs: 1rem;      /* 12  captions, badge text: the floor */
+  --text-sm: 0.875rem;  --lh-sm: 1.25rem;   /* 14  table cells, helper text, labels */
+  --text-base: 1rem;    --lh-base: 1.5rem;  /* 16  body, inputs (16 stops iOS zoom) */
+  --text-lg: 1.125rem;  --lh-lg: 1.625rem;  /* 18  lead, card titles, sheet titles */
+  --text-xl: 1.25rem;   --lh-xl: 1.75rem;   /* 20  h2 */
+  --text-2xl: 1.5rem;   --lh-2xl: 2rem;     /* 24  page title on phone and tablet */
+  --text-3xl: 1.875rem; --lh-3xl: 2.25rem;  /* 30  page title on laptop, sign-in title on phone */
+  --text-4xl: 2.5rem;   --lh-4xl: 2.75rem;  /* 40  big numbers, sign-in title on laptop */
+
+  /* Type roles per screen width. Use the role, not the size.  phone < 640 · tablet 640-1023 · laptop >= 1024 */
+  --role-page-title: var(--text-2xl);  --role-page-title-lh: var(--lh-2xl);   /* h1 inside the app */
+  --role-hero: var(--text-3xl);        --role-hero-lh: var(--lh-3xl);         /* sign-in title, big numbers */
+  --role-h2: var(--text-xl);           --role-h2-lh: var(--lh-xl);
+  --role-h3: var(--text-lg);           --role-h3-lh: var(--lh-lg);
+  --role-body: var(--text-base);       --role-body-lh: var(--lh-base);
+  --role-label: var(--text-sm);        --role-label-lh: var(--lh-sm);
+  --role-caption: var(--text-xs);      --role-caption-lh: var(--lh-xs);
+
+  /* Website (betasocial.my) marketing type: Outfit, fluid. Sizes are the live values; the website uses these only. */
+  --mk-h1: clamp(3rem, 8vw, 5.5rem);   --mk-h1-lh: 1.1;     /* 48 phone, 88 laptop */
+  --mk-h2: clamp(2rem, 5vw, 3.5rem);   --mk-h2-lh: 1.15;    /* 32 phone, 56 laptop */
+  --mk-lead: clamp(1.1rem, 2vw, 1.3rem); --mk-lead-lh: 1.6;
+  --mk-body: 1rem;                     --mk-body-lh: 1.6;
+  --mk-small: 0.875rem;                --mk-small-lh: 1.5;
+
+  /* ---------- Spacing (4-based) ---------- */
+  --space-0: 0;  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* ---------- Layout and breakpoints ---------- */
+  --sidebar-w: 256px;
+  --content-max: none;       /* the whole width beside the menu; text-heavy parts keep their own limits */
+  --topbar-h: 56px;          /* phone */
+  --tabbar-h: 64px;          /* phone bottom nav, + safe area */
+  --panel-w: 420px;          /* laptop side panel */
+  --tap-min: 44px;           /* every tappable thing, phone and tablet */
+  --vw-phone: 390px; --vw-laptop: 1440px;   /* the two sizes every screen is checked at */
+  /* Breakpoints: only these two. CSS cannot read variables inside @media, so write the numbers:
+       @media (min-width: 640px)   phone -> tablet
+       @media (min-width: 1024px)  tablet -> laptop (sidebar appears)
+     "Below" is max-width 639px and 1023px. Any other breakpoint number fails the check. */
+  --bp-sm: 640px; --bp-lg: 1024px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 6px;      /* tiny marks, code, thumbnails */
+  --radius-sm: 8px;      /* checkbox, small chips, card art */
+  --radius-md: 12px;     /* inputs, stat tiles, menu, alerts */
+  --radius-lg: 20px;     /* cards, sheets, dialogs */
+  --radius-pill: 999px;  /* buttons, badges, switches */
+  --radius-round: 50%;   /* avatars, dots */
+  --radius-bubble: var(--radius-xs) var(--radius-md) var(--radius-md) var(--radius-md);   /* chat message: small corner top-left */
+
+  /* ---------- Shadows (one family, navy-tinted) ---------- */
+  --shadow-sm: 0 1px 2px rgba(30, 37, 56, .06);
+  --shadow-md: 0 1px 2px rgba(30, 37, 56, .06), 0 4px 12px rgba(30, 37, 56, .06);
+  --shadow-lg: 0 2px 4px rgba(30, 37, 56, .06), 0 16px 40px rgba(30, 37, 56, .14);   /* dialogs, sheets, toasts */
+  --shadow-lift: 0 6px 18px rgba(36, 49, 72, .22);   /* primary button hover */
+  --glow-primary: 0 8px 30px rgba(255, 255, 255, .15);  /* website and sign-in: white button on navy */
+  --glow-secondary: 0 8px 30px rgba(255, 255, 255, .05);
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-navy);        /* on light surfaces */
+  --focus-ring-on-navy: 0 0 0 2px var(--brand-navy), 0 0 0 4px var(--brand-amber); /* on navy and in dark mode */
+  --focus-ring-danger: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--danger);
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms; --dur: 180ms; --dur-slow: 240ms;
+
+  /* =================================================================
+     Component tokens
+     ================================================================= */
+
+  /* Button (pill). Phone: every button is at least 44. */
+  --btn-h: 44px; --btn-h-md: 48px; --btn-h-sm: 36px;   /* sm: dense rows and the laptop; keeps a 44px tap area (::after inset -4px 0) */
+  --btn-h-onnavy: 52px;                                 /* sign-in and website hero buttons */
+  --btn-px: 20px; --btn-radius: var(--radius-pill);
+  --btn-font: 600 var(--text-base)/1 var(--font-body);
+  --btn-font-sm: 600 var(--text-xs)/1 var(--font-body);
+  --btn-primary-bg: var(--brand-navy);
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-bg-hover: var(--brand-navy-600);       /* + translateY(-1px) + --shadow-lift */
+  --btn-primary-bg-active: var(--brand-navy-deep);     /* translateY(0) */
+  --btn-primary-bg-disabled: var(--n-200);
+  --btn-primary-text-disabled: var(--n-600);
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: var(--brand-navy);
+  --btn-secondary-border: var(--n-300);
+  --btn-secondary-bg-hover: var(--n-50);
+  --btn-secondary-border-hover: var(--brand-navy);
+  --btn-secondary-bg-active: var(--n-100);
+  --btn-approve-bg: var(--success); --btn-approve-bg-hover: #13603C; --btn-approve-text: #FFFFFF;
+  --btn-reject-bg: #FFFFFF; --btn-reject-text: var(--danger-text); --btn-reject-border: var(--danger-border);
+  --btn-reject-bg-hover: var(--danger-bg); --btn-reject-border-hover: var(--danger);
+  --btn-danger-bg: var(--danger); --btn-danger-bg-hover: var(--danger-hover); --btn-danger-text: #FFFFFF;
+  --btn-onnavy-bg: #FFFFFF; --btn-onnavy-text: var(--brand-ink);
+  --btn-onnavy-bg-hover: #FFFFFF;                      /* + translateY(-2px) + --glow-primary */
+  --btn-onnavy-bg-disabled: rgba(255,255,255,.35); --btn-onnavy-text-disabled: var(--brand-navy);
+  --btn-ghost-text: var(--brand-navy); --btn-ghost-bg-hover: var(--n-100);
+
+  /* Input / select / textarea */
+  --input-h: 48px; --input-px: 14px; --input-radius: var(--radius-md);
+  --input-bg: #FFFFFF;
+  --input-text: var(--text);
+  --input-border: var(--n-300);
+  --input-border-hover: var(--n-500);
+  --input-border-focus: var(--brand-navy);        /* + --focus-ring */
+  --input-bg-disabled: var(--n-100); --input-text-disabled: var(--n-600); --input-border-disabled: var(--n-200);
+  --input-border-error: var(--danger);             /* + --danger-text helper below the field */
+  --input-bg-readonly: var(--n-25);
+  --label-font: 500 var(--text-sm)/var(--lh-sm) var(--font-body);
+  --helper-font: 400 var(--text-sm)/var(--lh-sm) var(--font-body);
+
+  /* Segmented control */
+  --seg-bg: var(--n-100); --seg-active-bg: #FFFFFF; --seg-active-text: var(--brand-navy); --seg-text: var(--n-600);
+  /* Switch */
+  --switch-w: 44px; --switch-h: 26px;
+  --switch-off: var(--n-300); --switch-on: var(--success); --switch-knob: #FFFFFF; --switch-disabled: var(--n-200);
+  /* Badge (status pill) */
+  --badge-h: 24px; --badge-px: 10px; --badge-radius: var(--radius-pill);
+  --badge-font: 600 var(--text-xs)/1 var(--font-body);
+  /* Chip (filter, day picker). Visual 36 with a 44 tap area; the live 28 was too small to tap */
+  --chip-h: 36px; --chip-px: var(--space-4); --chip-bg: #FFFFFF; --chip-border: var(--n-300);
+  --chip-active-bg: var(--brand-navy); --chip-active-text: #FFFFFF;
+  /* Avatar */
+  --avatar-s: 28px; --avatar-m: 36px; --avatar: 40px; --avatar-l: 44px; --avatar-bg: var(--brand-amber); --avatar-text: var(--brand-ink);
+  /* Card */
+  --card-bg: var(--bg-surface); --card-border: 1px solid var(--border); --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-sm); --card-pad: var(--space-5); --card-pad-lg: var(--space-6);  /* 20 phone / 24 laptop */
+  /* Table (laptop only; below 1024 every row becomes a card) */
+  --table-head-bg: var(--bg-subtle); --table-head-text: var(--text-muted);
+  --table-head-font: 600 var(--text-xs)/var(--lh-xs) var(--font-body);   /* + UPPERCASE, tracking --tracking-label */
+  --table-row-h: 56px; --table-row-border: 1px solid var(--border); --table-row-hover: var(--n-50);
+  --table-cell-font: 400 var(--text-sm)/var(--lh-sm) var(--font-body);
+  /* List row (phone) */
+  --row-h: 56px; --row-h-dense: 44px;
+  /* Alert and toast */
+  --alert-radius: var(--radius-md); --alert-pad: var(--space-4); --alert-font: 400 var(--text-sm)/var(--lh-sm) var(--font-body);
+  --toast-max: 420px; --toast-shadow: var(--shadow-lg);
+  --toast-dur: 3500ms; --toast-dur-error: 6000ms;       /* errors stay longer */
+  /* Sheet: bottom sheet on a phone, dialog on a laptop. Closes by dragging down (phone) */
+  --sheet-bg: var(--bg-surface); --sheet-radius: var(--radius-lg);
+  --sheet-shadow: var(--shadow-lg); --sheet-scrim: var(--scrim);
+  --sheet-grab-w: 36px; --sheet-grab-h: 5px; --sheet-grab: var(--n-300);
+  --sheet-w-laptop: 540px;
+  --sheet-close-distance: 110px;   /* pull down this far, or ... */
+  --sheet-close-flick: 0.6;        /* ... faster than this many px per ms, and it closes; otherwise it springs back */
+  /* Tabs: bottom tab bar on a phone (and a top segmented bar inside a page) */
+  --tabbar-bg: #FFFFFF; --tabbar-text: var(--n-600); --tabbar-text-active: var(--brand-navy);
+  /* Navigation (navy) */
+  --nav-bg: var(--brand-navy);
+  --nav-text: var(--on-navy-muted);
+  --nav-text-active: #FFFFFF;
+  --nav-item-bg-hover: rgba(255,255,255,.06);
+  --nav-item-bg-active: rgba(255,255,255,.10);
+  --nav-indicator: var(--brand-amber);    /* 3px bar on the active item */
+  /* Loading */
+  --skeleton-bg: var(--n-100); --skeleton-shine: var(--n-50);
+  /* Brand gradient text: the one sign-in headline word only */
+  --gradient-brand-text: linear-gradient(90deg, var(--brand-amber), var(--brand-coral));
+
+  /* Website-only section accents (betasocial.my). The apps do not use the two new ones. */
+  --site-accent-sky: var(--brand-sky);
+  --site-accent-amber: var(--brand-amber-deep);
+  --site-accent-violet: #A393FF;
+  --site-accent-green: #7BD88F;
+}
+
+/* Tablet and laptop type roles */
+@media (min-width: 1024px) {
+  :root { --role-page-title: var(--text-3xl); --role-page-title-lh: var(--lh-3xl); --role-hero: var(--text-4xl); --role-hero-lh: var(--lh-4xl); }
+}
+
+/* =====================================================================
+   Dark colours (NEW in 1.0). Not used by any app yet: an app opts in with <html data-theme="dark">.
+   The website is already drawn on navy; its colours match this set.
+   ===================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #131A28;
+  --bg-surface: #1C2638;
+  --bg-subtle: #18202F;
+  --bg-sunken: #0F1520;
+  --bg-selected: #223049;
+  --border: #2D3A52;
+  --border-strong: #46557A;
+  --text: #F4F6FA;
+  --text-muted: #AAB4C8;
+  --text-placeholder: #8793AB;
+  --text-on-primary: #243148;
+  --scrim: rgba(5, 8, 14, .66);
+
+  --success: #3FBF85; --success-bg: #123423; --success-text: #6EDBA3; --success-border: #1F5A3D;
+  --warning: #FFC043; --warning-bg: #3A2A06; --warning-text: #FFD27A; --warning-border: #6B4C0C;
+  --danger: #FF8A75;  --danger-bg: #3D1A15;  --danger-text: #FFA897;  --danger-border: #7A3226; --danger-hover: #FFA897;
+  --info: #7CC6EC;    --info-bg: #10303F;    --info-text: #9AD6F3;    --info-border: #1F5570;
+  --neutral-bg: #26324A; --neutral-text: #C4CCDD; --neutral-border: #3A4968;
+
+  --bar-used: var(--brand-amber); --bar-track: #26324A;
+
+  /* A white pill with navy text is the primary button on dark, as on the website and the sign-in screens */
+  --btn-primary-bg: #FFFFFF; --btn-primary-text: #243148;
+  --btn-primary-bg-hover: #E9EDF5; --btn-primary-bg-active: #D5DBE8;
+  --btn-primary-bg-disabled: #2D3A52; --btn-primary-text-disabled: #8793AB;
+  --btn-secondary-bg: transparent; --btn-secondary-text: #FFFFFF; --btn-secondary-border: #46557A;
+  --btn-secondary-bg-hover: #223049; --btn-secondary-border-hover: #FFFFFF; --btn-secondary-bg-active: #2D3A52;
+  --btn-approve-bg: #3FBF85; --btn-approve-bg-hover: #6EDBA3; --btn-approve-text: #0F1520;
+  --btn-reject-bg: transparent; --btn-reject-text: var(--danger-text); --btn-reject-border: var(--danger-border);
+  --btn-reject-bg-hover: var(--danger-bg); --btn-reject-border-hover: var(--danger);
+  --btn-danger-bg: #FF8A75; --btn-danger-bg-hover: #FFA897; --btn-danger-text: #0F1520;
+  --btn-ghost-text: #FFFFFF; --btn-ghost-bg-hover: #223049;
+
+  --input-bg: #18202F; --input-text: var(--text); --input-border: #6B7A9C; --input-border-hover: #8A9AB8;
+  --input-border-focus: var(--brand-amber);
+  --input-bg-disabled: #1C2638; --input-text-disabled: #8793AB; --input-border-disabled: #2D3A52;
+  --input-bg-readonly: #131A28;
+  --seg-bg: #26324A; --seg-active-bg: #3A4968; --seg-active-text: #FFFFFF; --seg-text: #AAB4C8;
+  --switch-off: #46557A; --switch-on: #3FBF85; --switch-disabled: #2D3A52;
+  --chip-bg: #1C2638; --chip-border: #46557A; --chip-active-bg: #FFFFFF; --chip-active-text: #243148;
+  --card-bg: #1C2638; --card-border: 1px solid #2D3A52; --card-shadow: none;
+  --sheet-bg: #1C2638; --sheet-scrim: rgba(5, 8, 14, .66); --toast-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .5); --table-row-border: 1px solid #2D3A52; --bar-pending: var(--brand-amber);
+  --table-head-bg: #18202F; --table-row-hover: #223049;
+  --sheet-grab: #46557A;
+  --tabbar-bg: #1C2638; --tabbar-text: #AAB4C8; --tabbar-text-active: #FFFFFF;
+  --skeleton-bg: #26324A; --skeleton-shine: #31405F;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .5);
+  --focus-ring: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--brand-amber);
+  --focus-ring-danger: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--danger);
+
+  --type-annual-bg: #123423; --type-annual-text: #6EDBA3; --type-annual-border: #1F5A3D; --type-annual-dot: #3FBF85;
+  --type-sick-bg: #2A2142;   --type-sick-text: #C9B8F2;   --type-sick-border: #473A70;   --type-sick-dot: #A78BE6;
+  --type-hosp-bg: #3A1A2B;   --type-hosp-text: #F2A9CB;   --type-hosp-border: #6E2F4E;   --type-hosp-dot: #E36FA6;
+  --type-mat-bg: #17294A;    --type-mat-text: #A9C4F2;    --type-mat-border: #2E4A7E;    --type-mat-dot: #6B96E0;
+  --type-pat-bg: #35261A;    --type-pat-text: #E7C29B;    --type-pat-border: #5E4129;    --type-pat-dot: #C98B53;
+  --type-unpaid-bg: #26324A; --type-unpaid-text: #C4CCDD; --type-unpaid-border: #3A4968; --type-unpaid-dot: #8793AB;
+}
+
+/* Reduced motion: no lifts, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
+
+/* Room above the phone's home bar: every bottom bar, sheet footer and message box adds --sab under its buttons.
+   iPhones don't always report their own figure (it can come back 0), so on touch phones and tablets there is a floor of 22px. */
+:root { --sab-min: 0px; --sab: max(env(safe-area-inset-bottom, 0px), var(--sab-min)); --sat: env(safe-area-inset-top, 0px); }
+@media (pointer: coarse) and (max-width: 1023px) { :root { --sab-min: 22px; } }
+
+/* Desktop at 85% (Eric, 4 Dec 2026: "85% view is a comfortable view on desktop"). Only where the app asks for it: put data-ui-zoom="85" on <html>.
+   Team Portal sets it. BETA One and the website do not: clients read slides and captions there, so they stay at 100%.
+   Phones and tablets (touch) are never zoomed. Full-height layouts read --vh100 / --dvh100, which undo the zoom. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  :root[data-ui-zoom="85"] { --ui-zoom: 0.85; --vh100: calc(100vh / 0.85); --dvh100: calc(100dvh / 0.85); }
+  html[data-ui-zoom="85"] { zoom: 0.85; }
+}
